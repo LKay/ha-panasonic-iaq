@@ -20,3 +20,10 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+
+# Agent skills: skills installed from skills-lock.json are ignored. The repository's own are
+# tracked in .agents, with a symlink in .claude
+.agents/skills/*
+!.agents/skills/ha-integration-knowledge/
+.claude/skills/*
+!.claude/skills/ha-integration-knowledge

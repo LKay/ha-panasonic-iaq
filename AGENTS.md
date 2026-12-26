@@ -1,8 +1,8 @@
 # Agent instructions
 
 Home Assistant custom integration for the Panasonic IAQ portal, the web UI embedded in a
-whole-house HVAC controller. ECHONET Lite already covers basic climate control in another
-integration, so only add what the portal alone offers.
+whole-house HVAC controller. It works through the portal only and is independent of any ECHONET
+Lite integration.
 
 ## Do not over-engineer
 
@@ -25,7 +25,7 @@ integration, so only add what the portal alone offers.
 
 ## Workflow
 
-- Commits follow Conventional Commits. Use the `conventional-commit` skill.
+- Commits follow Conventional Commits. Use the `conventional-commit` skill if installed (see README).
 - Use the `ha-integration-knowledge` skill for Home Assistant conventions. This is a custom
   integration, so code is in `custom_components/panasonic_iaq` and the portal client stays in
   `api.py` instead of a PyPI library.

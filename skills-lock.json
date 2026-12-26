@@ -6,13 +6,6 @@
       "skillPath": "skills/conventional-commit/SKILL.md",
       "source": "github/awesome-copilot",
       "sourceType": "github"
-    },
-    "ha-integration-knowledge": {
-      "commit": "91eeb4d6083b80af64e8a79f1f92373987a0a58a",
-      "computedHash": "76464c21631208878a8c1ec3f0e86c12def9f1885107bf92b200e50a8e615f9a",
-      "skillPath": ".agents/skills/ha-integration-knowledge/SKILL.md",
-      "source": "home-assistant/core",
-      "sourceType": "github"
     }
   },
   "version": 2
