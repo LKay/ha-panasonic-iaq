@@ -1,0 +1,33 @@
+# The quality gate for pull requests and main, plus the daily Marketplace check. It publishes nothing;
+# releases are made by release.yml.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+# A newer push to a pull request replaces the older run; runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  # Not part of build.yml: it needs a public repository with a description and topics.
+  marketplace:
+    name: Marketplace validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration

@@ -1,0 +1,7 @@
+{
+  "name": "Panasonic IAQ",
+  "homeassistant": "2026.12.0",
+  "zip_release": true,
+  "filename": "panasonic_iaq.zip",
+  "hide_default_branch": true
+}

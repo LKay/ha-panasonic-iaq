@@ -1,0 +1,70 @@
+# Quality gates, tests and the release zip. Called by ci.yml (pull requests and main) and release.yml.
+# It publishes nothing: the zip is only uploaded as a workflow artifact.
+name: build
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Version to write into manifest.json; empty keeps the committed one
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Formatting, linting and tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - name: Formatting
+        run: uv run ruff format --check
+      - name: Linting
+        run: uv run ruff check
+      - name: Script lint
+        run: shellcheck --severity=warning scripts/*.sh tests/*.sh
+      - name: Release version rules
+        env:
+          GIT_CLIFF: uvx git-cliff@2.14.2
+        run: bash tests/release_version_test.sh
+      - name: Tests
+        run: uv run pytest
+
+  hassfest:
+    name: Home Assistant validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@master
+
+  package:
+    name: Release zip
+    needs: [quality, hassfest]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # The Marketplace unpacks the zip into custom_components/panasonic_iaq, so the files are at its root.
+      - name: Zip the integration
+        env:
+          VERSION: ${{ inputs.version }}
+        working-directory: custom_components/panasonic_iaq
+        run: |
+          if [ -n "$VERSION" ]; then
+            jq --arg v "$VERSION" '.version = $v' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
+          fi
+          zip -r "$GITHUB_WORKSPACE/panasonic_iaq.zip" . -x '*__pycache__*'
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: panasonic_iaq
+          path: panasonic_iaq.zip
+          if-no-files-found: error
