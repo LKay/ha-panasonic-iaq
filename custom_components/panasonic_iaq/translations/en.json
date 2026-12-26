@@ -1,0 +1,179 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the portal.",
+          "password": "The password shown on the HVAC controller."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Portal password changed",
+        "description": "The portal rejected the saved password. Enter the one shown on the HVAC controller.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot log in to the portal. Check the host and the clock on the controller. After several wrong passwords the portal blocks logins for 10 minutes.",
+      "invalid_auth": "Wrong password",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This portal is already configured",
+      "reauth_successful": "The password was updated"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Connectivity"
+      }
+    },
+    "climate": {
+      "room": {
+        "name": "Room - {name}",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "lowest": "Lowest",
+              "low": "Low",
+              "medium": "Medium",
+              "high": "High",
+              "highest": "Highest"
+            }
+          }
+        }
+      },
+      "zone": {
+        "name": "Zone - {name}",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "lowest": "Lowest",
+              "low": "Low",
+              "medium": "Medium",
+              "high": "High",
+              "highest": "Highest"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "away_duration": {
+        "name": "Away duration"
+      }
+    },
+    "select": {
+      "operation_mode": {
+        "name": "Operation mode",
+        "state": {
+          "auto": "Auto",
+          "auto_eco": "Auto - ECO",
+          "manual": "Manual"
+        }
+      },
+      "screen_brightness": {
+        "name": "Screen brightness",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "cool_start_month": {
+        "name": "Cooling start month",
+        "state": {
+          "1": "January",
+          "2": "February",
+          "3": "March",
+          "4": "April",
+          "5": "May",
+          "6": "June",
+          "7": "July",
+          "8": "August",
+          "9": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        }
+      },
+      "cool_start_day": {
+        "name": "Cooling start day"
+      },
+      "heat_start_month": {
+        "name": "Heating start month",
+        "state": {
+          "1": "January",
+          "2": "February",
+          "3": "March",
+          "4": "April",
+          "5": "May",
+          "6": "June",
+          "7": "July",
+          "8": "August",
+          "9": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        }
+      },
+      "heat_start_day": {
+        "name": "Heating start day"
+      }
+    },
+    "sensor": {
+      "climate_state": {
+        "name": "Climate state",
+        "state": {
+          "cool": "Cooling",
+          "heat": "Heating",
+          "stopped": "Stopped"
+        }
+      },
+      "firmware": {
+        "name": "Firmware version"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "device_id": {
+        "name": "Device ID"
+      }
+    },
+    "switch": {
+      "away_mode": {
+        "name": "Away mode"
+      },
+      "sound": {
+        "name": "Sound"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The portal command failed: {error}"
+    },
+    "invalid_season_start": {
+      "message": "The seasons cannot start on the same day."
+    },
+    "no_climate_state": {
+      "message": "Manual mode needs the system to be heating or cooling first."
+    },
+    "no_save_schedule": {
+      "message": "Set an energy saving schedule on the portal before using this mode."
+    },
+    "portal_busy": {
+      "message": "Another device is operating the portal. Try again in about 2 minutes."
+    },
+    "thermostat_stopped": {
+      "message": "The temperature cannot be set while the system is stopped."
+    }
+  }
+}

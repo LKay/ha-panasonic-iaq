@@ -1,0 +1,17 @@
+{
+  "domain": "panasonic_iaq",
+  "name": "Panasonic IAQ",
+  "categories": [
+    "climate"
+  ],
+  "codeowners": [
+    "@LKay"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/LKay/ha-panasonic-iaq",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/LKay/ha-panasonic-iaq/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
