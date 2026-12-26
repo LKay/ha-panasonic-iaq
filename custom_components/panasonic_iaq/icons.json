@@ -1,0 +1,40 @@
+{
+  "entity": {
+    "climate": {
+      "room": {
+        "default": "mdi:air-conditioner"
+      },
+      "thermostat": {
+        "default": "mdi:air-conditioner"
+      },
+      "zone": {
+        "default": "mdi:air-conditioner"
+      }
+    },
+    "select": {
+      "cool_start_day": {
+        "default": "mdi:calendar"
+      },
+      "cool_start_month": {
+        "default": "mdi:calendar"
+      },
+      "heat_start_day": {
+        "default": "mdi:calendar"
+      },
+      "heat_start_month": {
+        "default": "mdi:calendar"
+      },
+      "screen_brightness": {
+        "default": "mdi:brightness-7"
+      }
+    },
+    "switch": {
+      "sound": {
+        "default": "mdi:volume-variant-off",
+        "state": {
+          "on": "mdi:volume-low"
+        }
+      }
+    }
+  }
+}
