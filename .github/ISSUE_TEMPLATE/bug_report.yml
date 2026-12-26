@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you did and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Controller model and firmware
+      placeholder: FY-SSC30, Ver.1.40L-01
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and integration version
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Home Assistant log
+      description: Remove passwords, addresses and tokens first.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Home Assistant reaches the portal directly, without a reverse proxy.
+          required: true
+        - label: I removed passwords and other private data from this report.
+          required: true

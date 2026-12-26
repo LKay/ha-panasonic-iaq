@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a control or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: feature
+    attributes:
+      label: What would you like to do?
+    validations:
+      required: true
+  - type: textarea
+    id: portal
+    attributes:
+      label: Where is it on the portal?
+      description: The page, and the request it sends if you know it. Remove tokens first.
